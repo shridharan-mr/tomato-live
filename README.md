@@ -50,7 +50,37 @@ Batching preference (close pickup and drop), surge radius widening above 20 wait
 ## Known limits
 No menu service, so item prices come from the client. ETA uses straight-line distance x 1.3 at 20 km/h.
 
-## Live Deployment
-- **Live API:** (https://tomato-live-eecp.onrender.com/)
-- **Interactive Docs:** https://tomato-live-eecp.onrender.com/docs
-- **Health Check:** https://tomato-live-eecp.onrender.com/health
+## Live
+https://tomato-live-eecp.onrender.com (docs: /docs). Free instance: first request after idle takes about a minute.
+
+## Setup without Docker
+Copy `.env.example` values into your shell (the app does not load .env files), start Postgres and Redis,
+then `npm ci && npm run dev`.
+
+## Test logins (demo only)
+Create once: `BASE_URL=<url> npx tsx scripts/seed-demo.ts`
+| Role | Email | Password |
+|---|---|---|
+| customer | customer@demo.tomato | DemoPass123! |
+| restaurant | restaurant@demo.tomato | DemoPass123! |
+| rider | rider@demo.tomato | DemoPass123! |
+
+## Feature status
+| Item | Status |
+|---|---|
+| M1 auth, roles, errors | Done |
+| M2 state machine, idempotency | Done, tested |
+| M3 locations, offline detection | Done, tested |
+| M4 dispatch | Done, tested |
+| M5 SSE tracking, ETA | Done; straight-line ETA estimate |
+| M6 payment webhook | Done, tested |
+| M7 AI support | Data-built answers tested; LLM path not tested |
+| G1 race tests, G2 simulator | Done |
+| Bonus: batching, surge radius, rate limits | Implemented, no dedicated tests |
+
+## AI usage log
+| Task | AI (Claude) | Me |
+|---|---|---|
+| Design and code | Proposed stack, wrote code, tests, simulator, docs | Approved stack |
+| Verification | Ran tests and load simulation in its sandbox | Ran Docker and simulator locally |
+| Deployment | Wrote render.yaml and steps; diagnosed URL error | Deployed on Render, ran simulator against live URL |
