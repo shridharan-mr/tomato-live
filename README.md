@@ -49,3 +49,8 @@ Batching preference (close pickup and drop), surge radius widening above 20 wait
 
 ## Known limits
 No menu service, so item prices come from the client. ETA uses straight-line distance x 1.3 at 20 km/h.
+
+## Live Deployment
+- **Live API:** (https://tomato-live-eecp.onrender.com/)
+- **Interactive Docs:** https://tomato-live-eecp.onrender.com/docs
+- **Health Check:** https://tomato-live-eecp.onrender.com/health
